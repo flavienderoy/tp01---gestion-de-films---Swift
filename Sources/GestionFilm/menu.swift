@@ -18,7 +18,7 @@ func executerMenu() {
     
     while actif {
         print("\n--- GESTIONNAIRE DE FILMS ---")
-        print("1. Liste | 2. Chercher | 3. Filtrer | 4. Stats | 5. Ajouter | 6. Quitter")
+        print("1. Liste | 2. Chercher | 3. Filtrer | 4. Stats | 5. Ajouter | 6. Quitter | 7. Extraire la liste en CSV")
         print("Choix : ", terminator: "")
         
         guard let saisie = readLine() else { continue }
@@ -45,6 +45,9 @@ func executerMenu() {
         case "6":
             print("Au revoir !")
             actif = false
+        case "7":
+            print("Génération du fichier CSV...")
+            saveCSV(films)
         default:
             print("Option inconnue.")
         }
